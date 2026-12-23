@@ -1,0 +1,292 @@
+table Flights
+	lineageTag: 3ed819aa-be4c-5e03-adbb-c4586c758161
+
+	measure Flights = COUNTROWS(Flights)
+		formatString: #,0
+		lineageTag: 4a9f4c91-6fe0-5771-bec9-91235ba18ea4
+
+	measure Flown = CALCULATE([Flights], KEEPFILTERS(Flights[Type] <> "Cancelled"))
+		formatString: #,0
+		lineageTag: 53a45798-3c91-52b4-9afa-1b7d442c4246
+
+	measure 'Late Departures' = CALCULATE([Flights], KEEPFILTERS(Flights[DepDelay] >= 15), KEEPFILTERS(Flights[Type] <> "Cancelled"))
+		formatString: #,0
+		lineageTag: 95185660-8908-5de4-bf6a-bfe394857637
+
+	measure 'Late Departure %' = DIVIDE([Late Departures], [Flown])
+		formatString: 0.0%
+		lineageTag: 9fb62a7c-bbdd-5319-bac0-d62ca7ba2755
+
+	measure 'On-Time Departure %' = DIVIDE([Flown] - [Late Departures], [Flown])
+		formatString: 0.0%
+		lineageTag: 46dc64cf-b82b-56b4-a5a7-454db9fbe2c3
+
+	measure 'Knock-on Delays' = CALCULATE([Flights], KEEPFILTERS(Flights[Type] = "Knock-on"))
+		formatString: #,0
+		lineageTag: ffaf7b5d-53f1-5629-a512-c9a1e81eae2b
+
+	measure 'Fresh Delays' = CALCULATE([Flights], KEEPFILTERS(Flights[Type] = "Fresh"))
+		formatString: #,0
+		lineageTag: 6ce88a19-4a21-5032-988d-dacd7194d941
+
+	measure 'Late, Plane On Time' = [Late Departures] - [Knock-on Delays]
+		formatString: #,0
+		lineageTag: d723d7a2-9c63-5d5e-9920-90854d611f49
+
+	measure 'Knock-on Share' = DIVIDE([Knock-on Delays], [Late Departures])
+		formatString: 0.0%
+		lineageTag: 792c5392-dfc4-5a99-831c-08e91307be40
+
+	measure 'Delays Caused' = SUM(Flights[Caused])
+		formatString: #,0
+		lineageTag: 69f10fad-afd5-5253-b9fc-b1702eaa7122
+
+	measure 'Caused per Fresh Delay' = DIVIDE([Delays Caused], [Fresh Delays])
+		formatString: 0.00
+		lineageTag: cf7cf91e-fa61-5543-ae5a-8a9f179810b3
+
+	measure 'Late % After Late Inbound' = CALCULATE([Late Departure %], KEEPFILTERS(Flights[InboundLate] = "Late"))
+		formatString: 0.0%
+		lineageTag: 85ea8f39-0a54-509b-b14b-5c6255d43cb4
+
+	measure 'Late % After On-Time Inbound' = CALCULATE([Late Departure %], KEEPFILTERS(Flights[InboundLate] = "On time"))
+		formatString: 0.0%
+		lineageTag: f20b3fa9-4f58-5567-b124-cac5e1f5da8e
+
+	measure 'First Flight Late' = CALCULATE([Late Departure %], KEEPFILTERS(Flights[FirstLate] = "Late"))
+		formatString: 0.0%
+		lineageTag: 90058773-c203-5b74-a046-323324d9aa10
+
+	measure 'First Flight On Time' = CALCULATE([Late Departure %], KEEPFILTERS(Flights[FirstLate] = "On time"))
+		formatString: 0.0%
+		lineageTag: dddab8b0-453d-5d46-abdf-bda229d0eaec
+
+	measure 'Cancelled Flights' = CALCULATE([Flights], KEEPFILTERS(Flights[Type] = "Cancelled"))
+		formatString: #,0
+		lineageTag: 25977794-1e7c-5892-8f90-3cc8c28410f5
+
+	measure 'Cancelled %' = DIVIDE([Cancelled Flights], [Flights])
+		formatString: 0.0%
+		lineageTag: fedd16e5-73d4-5485-926f-46aca022b099
+
+	measure 'Delay Minutes' = SUMX(Causes, SWITCH(Causes[Cause], "Late aircraft", SUM(Flights[LateAircraftDelay]), "Airline", SUM(Flights[CarrierDelay]), "Air traffic system", SUM(Flights[NASDelay]), "Weather", SUM(Flights[WeatherDelay]), "Security", SUM(Flights[SecurityDelay])))
+		formatString: #,0
+		lineageTag: fb4d0382-01ab-5ceb-9f10-24f1cdb0fef3
+
+	measure 'Delay Hours' = DIVIDE([Delay Minutes], 60)
+		formatString: #,0
+		lineageTag: c59e64d6-da51-5bf2-8160-a444d54a70a4
+
+	measure 'Share of Minutes' = DIVIDE([Delay Minutes], CALCULATE([Delay Minutes], REMOVEFILTERS(Causes)))
+		formatString: 0.0%
+		lineageTag: cec4e341-ab97-521a-aabd-a02abf32fcca
+
+	measure 'Departure Delay (min)' = IF([Long Chains] > 0, CALCULATE(SUM(Flights[DepDelay]), REMOVEFILTERS(Airports)))
+		formatString: 0
+		lineageTag: 3cd1fa40-95bb-5bd7-84c2-14d8a020d0e7
+
+	measure 'Arrival Delay (min)' = IF([Long Chains] > 0, CALCULATE(SUM(Flights[ArrDelay]), REMOVEFILTERS(Airports)))
+		formatString: 0
+		lineageTag: 8190b780-e709-5ce6-9eb8-30f6fb91014f
+
+	measure 'Title Overview' = FORMAT([Knock-on Share], "0%") & " of late departures were passed on by the plane's previous flight"
+		lineageTag: f96359f1-93a8-5052-b3c1-861ae929716d
+
+	measure 'Title Knock-on' = "After a late first flight, the plane's second one leaves late " & FORMAT(CALCULATE([First Flight Late], Flights[Leg] = 2), "0%") & " of the time"
+		lineageTag: 9e0ca062-7ab7-51e7-a0dc-8ba9a1d36046
+
+	measure 'Title Airports' = "Each fresh delay goes on to delay " & FORMAT([Caused per Fresh Delay], "0.0") & " more flights the same day"
+		lineageTag: 995dc99b-76b8-587c-b5aa-ef3c5a57cb83
+
+	measure 'Title Causes' = "Late aircraft account for " & FORMAT(CALCULATE([Share of Minutes], Causes[Cause] = "Late aircraft"), "0%") & " of reported delay minutes"
+		lineageTag: 7f8edbad-2f8b-544f-aef1-545b32a204ad
+
+	measure 'Title Aircraft' = VAR d = SELECTEDVALUE('Aircraft Days'[Caused]) VAR l = SELECTEDVALUE('Aircraft Days'[Label]) RETURN IF(ISBLANK(d) || ISBLANK([Long Chains]), "Pick an aircraft day from the list", SUBSTITUTE(l, d & " flights, ", "") & ": one late departure, " & d & " more behind it")
+		lineageTag: 2086f006-f3b0-5708-a938-bc5fcd20c4c4
+
+	measure 'Long Chains' = CALCULATE([Flights], REMOVEFILTERS(Flights[Leg], Flights[DepTime], Flights[From], Flights[To], Flights[Type]), Flights[Caused] >= 6)
+		formatString: #,0
+		lineageTag: ab93f935-c0e4-52ac-bcc0-62e6752a3306
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: a3682fc9-d86d-5560-8c6b-e2b184cb6463
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Airline
+		dataType: string
+		isHidden
+		lineageTag: 4c73b4cc-a523-54ae-8691-986bb285d383
+		summarizeBy: none
+		sourceColumn: Airline
+
+	column OriginId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a5ab6eeb-4be5-54f5-bc13-4a47821078c4
+		summarizeBy: none
+		sourceColumn: OriginId
+
+	column DestId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a2cf3ffd-c7ab-5992-8978-32aad15b2bde
+		summarizeBy: none
+		sourceColumn: DestId
+
+	column From
+		dataType: string
+		lineageTag: df06bfbd-06b7-534d-b2e8-888511bd735b
+		summarizeBy: none
+		sourceColumn: From
+
+	column To
+		dataType: string
+		lineageTag: e9966d8e-c558-5868-ae9d-665f94cb1c95
+		summarizeBy: none
+		sourceColumn: To
+
+	column DayId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 51f61bd8-0679-5d50-aa69-29a89d622ac4
+		summarizeBy: none
+		sourceColumn: DayId
+
+	column Tail
+		dataType: string
+		lineageTag: b6739a83-594e-56c6-bb1f-b5db3760ba7b
+		summarizeBy: none
+		sourceColumn: Tail
+
+	column FlightNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 583c17d0-ac4f-5659-b0bb-9324046aae43
+		summarizeBy: none
+		sourceColumn: FlightNo
+
+	column DepHour
+		dataType: int64
+		formatString: 0
+		lineageTag: d73f6174-934b-5241-a1e8-31fd01dae408
+		summarizeBy: none
+		sourceColumn: DepHour
+
+	column DepTime
+		dataType: int64
+		formatString: 00\:00
+		lineageTag: 590d0e2e-a7ce-5a81-a8d0-5ba945739114
+		summarizeBy: none
+		sourceColumn: DepTime
+
+	column Leg
+		dataType: int64
+		formatString: 0
+		lineageTag: b4daded6-e9da-569d-ad86-1070b448d3c7
+		summarizeBy: none
+		sourceColumn: Leg
+
+	column DepDelay
+		dataType: int64
+		formatString: 0
+		lineageTag: c43704ac-d63b-5220-a1a5-d230d2a82c1f
+		summarizeBy: none
+		sourceColumn: DepDelay
+
+	column ArrDelay
+		dataType: int64
+		formatString: 0
+		lineageTag: 3acac5c5-8af6-56c7-8ec7-0b0f79779094
+		summarizeBy: none
+		sourceColumn: ArrDelay
+
+	column Type
+		dataType: string
+		lineageTag: 98af5916-53c7-518b-bf2a-e602d4f4d8a9
+		summarizeBy: none
+		sourceColumn: Type
+
+	column Caused
+		dataType: int64
+		formatString: 0
+		lineageTag: c52aeb55-c4bd-5d67-b9fc-060f80e465b9
+		summarizeBy: none
+		sourceColumn: Caused
+
+	column InboundLate
+		dataType: string
+		lineageTag: 3c222277-0d2e-57e9-a959-91c4a47b0d9e
+		summarizeBy: none
+		sourceColumn: InboundLate
+
+	column TurnBand
+		dataType: string
+		lineageTag: 81642057-9ca5-576a-97f9-16c519e023e7
+		summarizeBy: none
+		sourceColumn: TurnBand
+
+	column FirstLate
+		dataType: string
+		lineageTag: f200b422-b6a5-5c70-b085-84b416a0b560
+		summarizeBy: none
+		sourceColumn: FirstLate
+
+	column CancelCode
+		dataType: string
+		lineageTag: b9e4bf81-def4-5db7-b335-9fb604778b0b
+		summarizeBy: none
+		sourceColumn: CancelCode
+
+	column CarrierDelay
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e070a37-86b5-5a33-8f2a-f9073d711684
+		summarizeBy: none
+		sourceColumn: CarrierDelay
+
+	column WeatherDelay
+		dataType: int64
+		formatString: 0
+		lineageTag: de9c2933-a2ff-5a5e-8538-df336a20a6d1
+		summarizeBy: none
+		sourceColumn: WeatherDelay
+
+	column NASDelay
+		dataType: int64
+		formatString: 0
+		lineageTag: b4a5686d-c9d1-5df2-ab41-aebf52c63b4b
+		summarizeBy: none
+		sourceColumn: NASDelay
+
+	column SecurityDelay
+		dataType: int64
+		formatString: 0
+		lineageTag: f0500477-1d19-5dbc-a0c4-049cde1bc4a5
+		summarizeBy: none
+		sourceColumn: SecurityDelay
+
+	column LateAircraftDelay
+		dataType: int64
+		formatString: 0
+		lineageTag: ac031037-da00-5d90-b4e5-82988fa1a12e
+		summarizeBy: none
+		sourceColumn: LateAircraftDelay
+
+	partition Flights = m
+		mode: import
+		source =
+				let
+				    Files = Table.SelectRows(Folder.Files(DataFolder), each Text.StartsWith([Name], "Flights_")),
+				    Read = (f as binary) => Table.PromoteHeaders(Csv.Document(f, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+				    Combined = Table.Combine(List.Transform(Files[Content], Read)),
+				    Blanks = Table.ReplaceValue(Combined, "", null, Replacer.ReplaceValue, {"DepDelay", "ArrDelay", "CarrierDelay", "WeatherDelay", "NASDelay", "SecurityDelay", "LateAircraftDelay"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Date", type date}, {"Airline", type text}, {"OriginId", Int64.Type}, {"DestId", Int64.Type}, {"From", type text}, {"To", type text}, {"DayId", Int64.Type}, {"Tail", type text}, {"FlightNo", Int64.Type}, {"DepHour", Int64.Type}, {"DepTime", Int64.Type}, {"Leg", Int64.Type}, {"DepDelay", Int64.Type}, {"ArrDelay", Int64.Type}, {"Type", type text}, {"Caused", Int64.Type}, {"InboundLate", type text}, {"TurnBand", type text}, {"FirstLate", type text}, {"CancelCode", type text}, {"CarrierDelay", Int64.Type}, {"WeatherDelay", Int64.Type}, {"NASDelay", Int64.Type}, {"SecurityDelay", Int64.Type}, {"LateAircraftDelay", Int64.Type}}, "en-US")
+				in
+				    Typed
+

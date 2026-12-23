@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Flight_Delays\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0a24afcf-4251-5e05-9eef-10c019d63445
+
+	annotation PBI_ResultType = Text
+

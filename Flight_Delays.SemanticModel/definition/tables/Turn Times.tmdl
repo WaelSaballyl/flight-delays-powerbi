@@ -1,0 +1,33 @@
+table 'Turn Times'
+	lineageTag: 93c91461-b026-5f41-bd82-226a012795af
+
+	column Band
+		dataType: string
+		isHidden
+		lineageTag: 8866838c-bda8-578c-9131-74dcfe63b73e
+		summarizeBy: none
+		sourceColumn: Band
+
+	column Minutes
+		dataType: string
+		lineageTag: 07bac655-4059-5a07-b6c5-10a16827003a
+		summarizeBy: none
+		sourceColumn: Minutes
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c8dd8ff5-9960-5695-aa72-f0df29b29474
+		summarizeBy: none
+		sourceColumn: Order
+
+	partition 'Turn Times' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Band = text, Minutes = text, Order = Int64.Type], {{"Up to 40", "Up to 40", 1}, {"41-50", "41-50", 2}, {"51-60", "51-60", 3}, {"61-75", "61-75", 4}, {"76-90", "76-90", 5}, {"91-120", "91-120", 6}, {"Over 120", "Over 120", 7}, {"None", "No earlier flight", 8}})
+				in
+				    Source
+

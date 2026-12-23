@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Flight_Delays"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8d1ebd5a-d1a2-5044-a3e2-0c13df441685"
+  }
+}

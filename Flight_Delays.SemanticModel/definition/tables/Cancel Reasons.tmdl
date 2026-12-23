@@ -1,0 +1,24 @@
+table 'Cancel Reasons'
+	lineageTag: 275d687d-808d-567a-baab-1a264d482674
+
+	column Code
+		dataType: string
+		isHidden
+		lineageTag: fd7b1b30-3bdc-5d8d-a1d1-fde377a24bde
+		summarizeBy: none
+		sourceColumn: Code
+
+	column Reason
+		dataType: string
+		lineageTag: 4bd0adf3-0b31-5146-b1c1-1f8a74740f70
+		summarizeBy: none
+		sourceColumn: Reason
+
+	partition 'Cancel Reasons' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Code = text, Reason = text], {{"A", "Airline"}, {"B", "Weather"}, {"C", "Air traffic system"}, {"D", "Security"}, {"", "Not cancelled"}})
+				in
+				    Source
+

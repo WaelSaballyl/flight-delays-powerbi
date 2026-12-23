@@ -1,0 +1,53 @@
+table Dates
+	lineageTag: 4f9c1fb2-3662-501b-b7f2-de1e22856fd6
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: ba5ef0e7-2288-5f77-8754-95f5afc5e43f
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Month
+		dataType: string
+		lineageTag: 1df28e18-0fce-5183-be45-215118e15b12
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthNo
+
+	column MonthNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5c532a2f-6ee9-508a-b5cd-df99266a4133
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+	column Weekday
+		dataType: string
+		lineageTag: d93257ab-badb-5ccd-8abd-393491c773b9
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: WeekdayNo
+
+	column WeekdayNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2fd32a12-20bd-55c5-aa70-990d91bf6729
+		summarizeBy: none
+		sourceColumn: WeekdayNo
+
+	partition Dates = m
+		mode: import
+		source =
+				let
+				    Days = List.Dates(#date(2025, 10, 1), 365, #duration(1, 0, 0, 0)),
+				    Source = Table.FromList(Days, Splitter.SplitByNothing(), type table [Date = date]),
+				    Month = Table.AddColumn(Source, "Month", each Date.ToText([Date], "MMM yy", "en-US"), type text),
+				    MonthNo = Table.AddColumn(Month, "MonthNo", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type),
+				    Weekday = Table.AddColumn(MonthNo, "Weekday", each Date.ToText([Date], "ddd", "en-US"), type text),
+				    WeekdayNo = Table.AddColumn(Weekday, "WeekdayNo", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type)
+				in
+				    WeekdayNo
+

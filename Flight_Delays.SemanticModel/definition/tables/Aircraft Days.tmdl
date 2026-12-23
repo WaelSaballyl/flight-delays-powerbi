@@ -1,0 +1,41 @@
+table 'Aircraft Days'
+	lineageTag: 3b119962-de3c-53f5-a17b-207e3c1f102f
+
+	column DayId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 21fcffec-4eb8-518c-9521-e5daa1c10821
+		summarizeBy: none
+		sourceColumn: DayId
+
+	column Label
+		dataType: string
+		lineageTag: 98640fc6-12ff-5e1d-bf4f-6d529a1eec2d
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: DayId
+
+	column Caused
+		dataType: int64
+		formatString: 0
+		lineageTag: 196358af-946e-50bc-823d-38894e9fee36
+		summarizeBy: none
+		sourceColumn: Caused
+
+	column Start
+		dataType: string
+		lineageTag: 32d231d9-b60f-5eb3-9e46-133b6e8b2b12
+		summarizeBy: none
+		sourceColumn: Start
+
+	partition 'Aircraft Days' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\AircraftDays.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"DayId", Int64.Type}, {"Label", type text}, {"Caused", Int64.Type}, {"Start", type text}}, "en-US")
+				in
+				    Typed
+

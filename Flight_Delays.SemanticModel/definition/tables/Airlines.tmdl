@@ -1,0 +1,23 @@
+table Airlines
+	lineageTag: f31da4d8-58f2-5fea-a626-b1465068b8ff
+
+	column Code
+		dataType: string
+		lineageTag: 53544f4f-978c-5268-b60c-299b55cad5c2
+		summarizeBy: none
+		sourceColumn: Code
+
+	column Name
+		dataType: string
+		lineageTag: 537c4069-0072-557d-8891-0cefec910ddd
+		summarizeBy: none
+		sourceColumn: Name
+
+	partition Airlines = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Code = text, Name = text], {{"AA", "American"}, {"AS", "Alaska"}, {"B6", "JetBlue"}, {"DL", "Delta"}, {"F9", "Frontier"}, {"G4", "Allegiant"}, {"HA", "Hawaiian"}, {"MQ", "Envoy Air"}, {"NK", "Spirit"}, {"OH", "PSA"}, {"OO", "SkyWest"}, {"UA", "United"}, {"WN", "Southwest"}, {"YX", "Republic"}})
+				in
+				    Source
+

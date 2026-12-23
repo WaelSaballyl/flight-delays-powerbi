@@ -1,0 +1,26 @@
+table Causes
+	lineageTag: 4bc7056e-3540-5718-9363-3d13a6e83565
+
+	column Cause
+		dataType: string
+		lineageTag: 1ed213e1-143d-5000-8798-fcc9c67dc0a9
+		summarizeBy: none
+		sourceColumn: Cause
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7b706396-0b7c-5121-9006-b7e8d2991acd
+		summarizeBy: none
+		sourceColumn: Order
+
+	partition Causes = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Cause = text, Order = Int64.Type], {{"Late aircraft", 1}, {"Airline", 2}, {"Air traffic system", 3}, {"Weather", 4}, {"Security", 5}})
+				in
+				    Source
+

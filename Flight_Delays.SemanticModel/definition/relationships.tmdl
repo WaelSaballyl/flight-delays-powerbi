@@ -1,0 +1,24 @@
+relationship 6d6a9c4b-8bc0-5ae2-aa2c-2dae09bdcb22
+	fromColumn: Flights.Date
+	toColumn: Dates.Date
+
+relationship af801c80-98c5-5a05-9df6-062efdc3b5c3
+	fromColumn: Flights.Airline
+	toColumn: Airlines.Code
+
+relationship 6036e4c3-4cb7-50b8-8122-901cda141941
+	fromColumn: Flights.OriginId
+	toColumn: Airports.AirportId
+
+relationship 02adce23-4ea4-5eed-90b4-b5e6371cc1ed
+	fromColumn: Flights.DayId
+	toColumn: 'Aircraft Days'.DayId
+
+relationship 8c23b1d2-fd51-5075-992c-08695dd54167
+	fromColumn: Flights.TurnBand
+	toColumn: 'Turn Times'.Band
+
+relationship ea3584d9-3cfe-5026-a7b6-319484510338
+	fromColumn: Flights.CancelCode
+	toColumn: 'Cancel Reasons'.Code
+

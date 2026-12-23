@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 652.00398219247074,
+            "y": 351.69178344156575
+          },
+          "nodeIndex": "Aircraft Days",
+          "nodeLineageTag": "3b119962-de3c-53f5-a17b-207e3c1f102f",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 304.63742246492529,
+            "y": -50
+          },
+          "nodeIndex": "Airlines",
+          "nodeLineageTag": "f31da4d8-58f2-5fea-a626-b1465068b8ff",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.064841339316217,
+            "y": 550.01914342908958
+          },
+          "nodeIndex": "Airports",
+          "nodeLineageTag": "771c8c74-aba9-57eb-a046-d5397bd10a43",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 588.87339036416734,
+            "y": 49.4405139490359
+          },
+          "nodeIndex": "Cancel Reasons",
+          "nodeLineageTag": "275d687d-808d-567a-baab-1a264d482674",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 886.00398219247074,
+            "y": 349.93214761989975
+          },
+          "nodeIndex": "Causes",
+          "nodeLineageTag": "4bc7056e-3540-5718-9363-3d13a6e83565",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 395.34960853959,
+            "y": 577.8642952397995
+          },
+          "nodeIndex": "Dates",
+          "nodeLineageTag": "4f9c1fb2-3662-501b-b7f2-de1e22856fd6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.24230657278758,
+            "y": 227.61973381060784
+          },
+          "nodeIndex": "Flights",
+          "nodeLineageTag": "3ed819aa-be4c-5e03-adbb-c4586c758161",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 219.21013759982156
+          },
+          "nodeIndex": "Turn Times",
+          "nodeLineageTag": "93c91461-b026-5f41-bd82-226a012795af",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

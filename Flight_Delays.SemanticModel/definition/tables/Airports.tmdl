@@ -1,0 +1,39 @@
+table Airports
+	lineageTag: 771c8c74-aba9-57eb-a046-d5397bd10a43
+
+	column AirportId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a1afca5c-ffcc-5ba6-b4c6-fcad9fd9e95a
+		summarizeBy: none
+		sourceColumn: AirportId
+
+	column Airport
+		dataType: string
+		lineageTag: d9ffaa22-c204-5bc4-9f50-851ca69e91a9
+		summarizeBy: none
+		sourceColumn: Airport
+
+	column City
+		dataType: string
+		lineageTag: eeddf865-26ee-5be4-8cf7-11519e58307e
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 8b3b5223-d6bc-536e-b149-48a43aa1e0ca
+		summarizeBy: none
+		sourceColumn: State
+
+	partition Airports = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Airports.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"AirportId", Int64.Type}, {"Airport", type text}, {"City", type text}, {"State", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Flight_Delays"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "87f565a6-db07-55b6-afab-006dacbc3cc2"
+  }
+}
